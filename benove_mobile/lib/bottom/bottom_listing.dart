@@ -22,6 +22,14 @@ class _BottomSellPageState extends State<BottomSellPage> {
         ),
         color: Colors.white,
         child: ListTile(
+          onTap: () {
+            Navigator.push(
+              context,
+              CupertinoPageRoute(
+                builder: (context) => AddListingPage(docs: docs),
+              ),
+            );
+          },
           leading: ClipRRect(
             borderRadius: BorderRadiusGeometry.circular(10),
             child: Image.network(
