@@ -7,9 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as path;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-// Как на других экранах: при открытии передают docs из списка (Supabase),
-// без docs — режим нового объявления.
-// ignore: must_be_immutable
+
 class AddListingPage extends StatefulWidget {
   dynamic docs;
 
@@ -62,7 +60,7 @@ class _AddListingPageState extends State<AddListingPage> {
           .select('name')
           .eq('id', id)
           .limit(1);
-        
+
       setState(() => selectedCategoryName = rows[0]['name']);
     } catch (e) {}
   }
@@ -107,13 +105,13 @@ class _AddListingPageState extends State<AddListingPage> {
           .from('product_categories')
           .select('id, name');
 
-      if (!mounted) return;
-
       await showModalBottomSheet(
+        // снизу выезжает штука
         context: context,
         backgroundColor: Colors.white,
         builder: (context) {
           return SafeArea(
+            // чтобы за неудобные зоны не уезжали child
             child: ListView.builder(
               shrinkWrap: true,
               itemCount: categories.length,
@@ -147,8 +145,9 @@ class _AddListingPageState extends State<AddListingPage> {
       showDialog(
         context: context,
         barrierDismissible: false,
-        builder: (context) =>
-            const Center(child: CircularProgressIndicator(color: Colors.orange)),
+        builder: (context) => const Center(
+          child: CircularProgressIndicator(color: Colors.orange),
+        ),
       );
 
       if (selectFile != null) {
@@ -182,7 +181,6 @@ class _AddListingPageState extends State<AddListingPage> {
         await productTable.updateImage(finalImageUrl, newId);
       }
 
-      if (!mounted) return;
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -195,9 +193,7 @@ class _AddListingPageState extends State<AddListingPage> {
         ),
       );
       Navigator.pop(context);
-    } catch (e) {
-      if (mounted) Navigator.of(context, rootNavigator: true).pop();
-    }
+    } catch (e) {}
   }
 
   @override
@@ -206,16 +202,14 @@ class _AddListingPageState extends State<AddListingPage> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          icon: Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () {
             Navigator.pop(context);
           },
         ),
         title: Text(
-          widget.docs != null
-              ? 'Изменить объявление'
-              : 'Создать объявление',
-          style: const TextStyle(color: Colors.black),
+          widget.docs != null ? 'Изменить объявление' : 'Создать объявление',
+          style: TextStyle(color: Colors.black),
         ),
         backgroundColor: Colors.white,
         elevation: 0,
@@ -232,16 +226,14 @@ class _AddListingPageState extends State<AddListingPage> {
                     onPressed: () async {
                       await selectImageGallery();
                     },
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.add_photo_alternate,
                       color: Colors.orange,
                       size: 20,
                     ),
                     label: Text(
-                      widget.docs != null
-                          ? 'Заменить фото'
-                          : 'Добавить фото',
-                      style: const TextStyle(color: Colors.orange, fontSize: 16),
+                      widget.docs != null ? 'Заменить фото' : 'Добавить фото',
+                      style: TextStyle(color: Colors.orange, fontSize: 16),
                     ),
                   ),
                 ),
@@ -271,14 +263,11 @@ class _AddListingPageState extends State<AddListingPage> {
                 width: MediaQuery.of(context).size.width * 0.9,
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 18,
-                    ),
+                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 18),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15),
                     ),
-                    side: const BorderSide(color: Colors.black26),
+                    side: BorderSide(color: Colors.black26),
                     backgroundColor: Colors.white,
                   ),
                   onPressed: () async {
@@ -296,7 +285,7 @@ class _AddListingPageState extends State<AddListingPage> {
                           fontSize: 16,
                         ),
                       ),
-                      const Icon(Icons.keyboard_arrow_down, color: Colors.black54),
+                      Icon(Icons.keyboard_arrow_down, color: Colors.black54),
                     ],
                   ),
                 ),
@@ -307,19 +296,19 @@ class _AddListingPageState extends State<AddListingPage> {
                 child: TextField(
                   controller: nameController,
                   cursorColor: Colors.black,
-                  style: const TextStyle(color: Colors.black),
+                  style: TextStyle(color: Colors.black),
                   decoration: InputDecoration(
-                    labelStyle: const TextStyle(color: Colors.black),
+                    labelStyle: TextStyle(color: Colors.black),
                     labelText: 'Название',
                     hintText: 'Например: iPhone 13, 128 ГБ',
-                    prefixIcon: const Icon(Icons.shopping_bag),
+                    prefixIcon: Icon(Icons.shopping_bag),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(15),
-                      borderSide: const BorderSide(color: Colors.blue),
+                      borderSide: BorderSide(color: Colors.blue),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(15),
-                      borderSide: const BorderSide(color: Colors.black26),
+                      borderSide: BorderSide(color: Colors.black26),
                     ),
                   ),
                 ),
@@ -331,19 +320,19 @@ class _AddListingPageState extends State<AddListingPage> {
                   controller: descriptionController,
                   cursorColor: Colors.black,
                   maxLines: 4,
-                  style: const TextStyle(color: Colors.black),
+                  style: TextStyle(color: Colors.black),
                   decoration: InputDecoration(
-                    labelStyle: const TextStyle(color: Colors.black),
+                    labelStyle: TextStyle(color: Colors.black),
                     labelText: 'Описание',
                     hintText: 'Опишите товар',
-                    prefixIcon: const Icon(Icons.description),
+                    prefixIcon: Icon(Icons.description),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(15),
-                      borderSide: const BorderSide(color: Colors.blue),
+                      borderSide: BorderSide(color: Colors.blue),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(15),
-                      borderSide: const BorderSide(color: Colors.black26),
+                      borderSide: BorderSide(color: Colors.black26),
                     ),
                   ),
                 ),
@@ -354,20 +343,20 @@ class _AddListingPageState extends State<AddListingPage> {
                 child: TextField(
                   controller: priceController,
                   cursorColor: Colors.black,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  style: const TextStyle(color: Colors.black),
+                  keyboardType: TextInputType.numberWithOptions(decimal: true),
+                  style: TextStyle(color: Colors.black),
                   decoration: InputDecoration(
-                    labelStyle: const TextStyle(color: Colors.black),
+                    labelStyle: TextStyle(color: Colors.black),
                     labelText: 'Цена',
                     hintText: 'Введите цену',
-                    prefixIcon: const Icon(Icons.payments),
+                    prefixIcon: Icon(Icons.payments),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(15),
-                      borderSide: const BorderSide(color: Colors.blue),
+                      borderSide: BorderSide(color: Colors.blue),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(15),
-                      borderSide: const BorderSide(color: Colors.black26),
+                      borderSide: BorderSide(color: Colors.black26),
                     ),
                   ),
                 ),
@@ -379,19 +368,19 @@ class _AddListingPageState extends State<AddListingPage> {
                   controller: countController,
                   cursorColor: Colors.black,
                   keyboardType: TextInputType.number,
-                  style: const TextStyle(color: Colors.black),
+                  style: TextStyle(color: Colors.black),
                   decoration: InputDecoration(
-                    labelStyle: const TextStyle(color: Colors.black),
+                    labelStyle: TextStyle(color: Colors.black),
                     labelText: 'Количество',
                     hintText: 'Введите количество товара',
-                    prefixIcon: const Icon(Icons.numbers),
+                    prefixIcon: Icon(Icons.numbers),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(15),
-                      borderSide: const BorderSide(color: Colors.blue),
+                      borderSide: BorderSide(color: Colors.blue),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(15),
-                      borderSide: const BorderSide(color: Colors.black26),
+                      borderSide: BorderSide(color: Colors.black26),
                     ),
                   ),
                 ),
@@ -407,19 +396,18 @@ class _AddListingPageState extends State<AddListingPage> {
                         borderRadius: BorderRadius.circular(15),
                       ),
                     ),
-                    backgroundColor: const WidgetStatePropertyAll(Colors.orange),
+                    backgroundColor: WidgetStatePropertyAll(Colors.orange),
                   ),
                   onPressed: () async {
                     if ((selectFile == null &&
-                            (imageUrl == null ||
-                                imageUrl!.trim().isEmpty)) ||
+                            (imageUrl == null || imageUrl!.trim().isEmpty)) ||
                         selectedCategoryId == null ||
                         nameController.text.isEmpty ||
                         descriptionController.text.isEmpty ||
                         priceController.text.isEmpty ||
                         countController.text.isEmpty) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
+                        SnackBar(
                           content: Text("Заполните поля!"),
                           backgroundColor: Colors.black,
                         ),
@@ -430,7 +418,7 @@ class _AddListingPageState extends State<AddListingPage> {
                   },
                   child: Text(
                     widget.docs != null ? 'Изменить' : 'Опубликовать',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
                     ),

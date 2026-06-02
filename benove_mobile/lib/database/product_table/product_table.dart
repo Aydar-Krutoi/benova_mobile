@@ -3,7 +3,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class ProductTable {
   final Supabase supabase = Supabase.instance;
 
-  /// Создаёт строку с `image: null`. Возвращает `id` для последующего [updateImage].
   Future<int?> addProductTable(
     int categoryId,
     String userId,
@@ -45,7 +44,6 @@ class ProductTable {
     }
   }
 
-  /// Редактирование объявления (все поля, включая URL картинки).
   Future<void> updateProductTable(
     int productId,
     int categoryId,

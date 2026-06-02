@@ -71,7 +71,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
   Future<void> pushImageSupabase() async {
     try {
-      showDialog(
+      showDialog( // дает фону индикатора чуть темноты , чтобы было понятно по визуалу идет загрузка
         context: context,
         builder: (context) =>
             Center(child: CircularProgressIndicator(color: Colors.orange)),
